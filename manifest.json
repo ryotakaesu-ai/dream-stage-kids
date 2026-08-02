@@ -1,0 +1,16 @@
+{
+  "name": "きらきら アイドル ドリームステージ",
+  "short_name": "アイドル",
+  "description": "5さい・6さいのための アイドルになる けいさんゲーム。たす1〜たす4・くりあがりまで。",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#2a1240",
+  "theme_color": "#2a1240",
+  "lang": "ja",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="アイドル">
+<meta name="theme-color" content="#2a1240">
+<meta name="description" content="5さい・6さいのための アイドルになる けいさんゲーム。たす1〜たす4・くりあがりまで。">
+<title>きらきら アイドル ドリームステージ</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+</head>
+<body>
+
+<div id="app">
+  <div id="bg" class="bg th-title">
+    <div class="bg-sky"></div>
+    <div class="bg-deco" id="bgDeco"></div>
+  </div>
+  <canvas id="fx"></canvas>
+
+  <!-- ============ タイトル ============ -->
+  <section class="screen active" id="screen-title">
+    <div class="t-wrap">
+      <h1 class="game-title">
+        <span class="t1">きらきら</span>
+        <span class="t2">アイドル</span>
+        <span class="t3">ドリームステージ</span>
+      </h1>
+      <div class="title-idol" id="titleIdol"></div>
+      <button class="btn btn-huge" id="btnStart">♪ はじめる</button>
+      <div class="t-sub">
+        <button class="btn btn-round" id="btnClosetTop" title="きせかえ">👗</button>
+        <button class="btn btn-round" id="btnSound" title="おと">🔊</button>
+        <button class="btn btn-round" id="btnVoice" title="よみあげ">🗣️</button>
+        <button class="btn btn-round btn-quiet" id="btnReset" title="さいしょから">🔄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ アイドルをつくる ============ -->
+  <section class="screen" id="screen-create">
+    <h2 class="head-line">じぶんの アイドルを つくろう</h2>
+    <div class="create-wrap">
+      <div class="create-preview" id="createPreview"></div>
+      <div class="create-opts">
+        <div class="opt-row"><div class="opt-label">かみがた</div><div class="sw-row" id="swHair"></div></div>
+        <div class="opt-row"><div class="opt-label">かみの いろ</div><div class="sw-row" id="swHairColor"></div></div>
+        <div class="opt-row"><div class="opt-label">めの いろ</div><div class="sw-row" id="swEye"></div></div>
+        <div class="opt-row"><div class="opt-label">おなまえ</div><div class="sw-row" id="swName"></div></div>
+      </div>
+    </div>
+    <button class="btn btn-big btn-primary" id="btnCreateOK">これで デビュー！ ▶</button>
+  </section>
+
+  <!-- ============ マップ ============ -->
+  <section class="screen" id="screen-map">
+    <div class="topbar">
+      <button class="btn btn-round btn-small" data-goto="title">🏠</button>
+      <div class="pill"><span>✨</span><span id="mapSparkle">0</span></div>
+      <button class="btn btn-round btn-small" id="btnClosetMap">👗</button>
+    </div>
+    <h2 class="head-line">つぎの ステージへ</h2>
+    <div class="map-list" id="mapList"></div>
+  </section>
+
+  <!-- ============ ものがたり ============ -->
+  <section class="screen" id="screen-story">
+    <div class="story-art" id="storyArt"></div>
+    <div class="story-box">
+      <div class="story-name" id="storyName"></div>
+      <div class="story-text" id="storyText"></div>
+      <div class="story-next">タップで つぎへ ▶</div>
+    </div>
+  </section>
+
+  <!-- ============ レッスン ============ -->
+  <section class="screen" id="screen-lesson">
+    <div class="topbar">
+      <button class="btn btn-round btn-small" data-goto="map">◀</button>
+      <div class="lesson-gauge"><div class="lg-fill" id="lgFill"></div><div class="lg-txt" id="lgTxt">✨ 0 / 6</div></div>
+      <button class="btn btn-round btn-small" id="btnSpeak">🔊</button>
+    </div>
+
+    <div class="lesson-main">
+      <div class="idol-stage" id="idolStage"><div class="speech" id="speech"></div></div>
+      <div class="q-area">
+        <div class="qcard" id="qcard">
+          <div class="qline">
+            <span class="num n-a" id="numA">7</span><span class="op">＋</span>
+            <span class="num n-b" id="numB">4</span><span class="op">＝</span>
+            <span class="num n-q" id="numQ">?</span>
+          </div>
+        </div>
+        <div class="frames" id="frames"></div>
+      </div>
+    </div>
+
+    <div class="choices" id="choices"></div>
+    <div class="combo-banner" id="comboBanner"></div>
+  </section>
+
+  <!-- ============ ライブ ============ -->
+  <section class="screen" id="screen-live">
+    <div class="live-sky"></div>
+    <div class="spotlights"><i></i><i></i><i></i></div>
+    <div class="live-title" id="liveTitle"></div>
+    <div class="live-stage">
+      <div class="live-idol" id="liveIdol"></div>
+      <div class="stage-floor"></div>
+    </div>
+    <div class="crowd" id="crowd"></div>
+    <div class="live-score" id="liveScore"></div>
+  </section>
+
+  <!-- ============ ごほうび ============ -->
+  <section class="screen" id="screen-reward">
+    <h2 class="clear-title" id="rewardTitle">ライブ だいせいこう！</h2>
+    <div class="rank-badge" id="rankBadge"></div>
+    <div class="reward-box" id="rewardBox"></div>
+    <div class="reward-idol" id="rewardIdol"></div>
+    <div class="clear-btns">
+      <button class="btn btn-big" id="btnAgain">🔁 もういちど</button>
+      <button class="btn btn-big btn-gold" id="btnCloset2">👗 きせかえ</button>
+      <button class="btn btn-big btn-primary" id="btnNext">つぎへ ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ きせかえ ============ -->
+  <section class="screen" id="screen-closet">
+    <h2 class="head-line">きせかえ</h2>
+    <div class="closet-wrap">
+      <div class="closet-preview" id="closetPreview"></div>
+      <div class="closet-panel">
+        <div class="tabs" id="closetTabs"></div>
+        <div class="sw-grid" id="closetGrid"></div>
+      </div>
+    </div>
+    <button class="btn btn-big btn-primary" id="btnClosetBack">▶ もどる</button>
+  </section>
+
+  <!-- ============ エンディング ============ -->
+  <section class="screen" id="screen-end">
+    <div class="end-wrap">
+      <h2 class="game-title"><span class="t2">ゆめが かなった！</span></h2>
+      <div class="end-idol" id="endIdol"></div>
+      <div class="end-text" id="endText"></div>
+      <button class="btn btn-big btn-primary" id="btnEndBack">▶ マップへ</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/idol.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
